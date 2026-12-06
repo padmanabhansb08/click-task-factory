@@ -1,0 +1,10 @@
+{
+ "id": "click-duration-type",
+ "title": "Duration parameter type (1h30m -> timedelta)",
+ "category": "value-parsing",
+ "summary": "A new click.Duration parameter type converts human-readable durations such as 90s, 1h30m or 2d into datetime.timedelta, with strict unit-ordering rules, bare-number seconds, optional min/max bounds, a DURATION metavar and an info dict.",
+ "difficulty": "medium",
+ "files_touched": ["src/click/types.py", "src/click/__init__.py"],
+ "tags": ["types", "parsing", "timedelta"],
+ "generator": "claude-opus-5-5 (Claude Code session, cached)"
+}

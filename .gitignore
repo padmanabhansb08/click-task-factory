@@ -1,0 +1,6 @@
+work/
+__pycache__/
+*.pyc
+reports/validation/*/outcomes_*.json
+reports/harbor/**/agent/
+out/

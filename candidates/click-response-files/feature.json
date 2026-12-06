@@ -1,0 +1,10 @@
+{
+ "id": "click-response-files",
+ "title": "Response files: expand @file arguments into the command line",
+ "category": "argv-preprocessing",
+ "summary": "A response_file_prefix context setting makes the outermost command replace arguments like @args.txt with the shell-split contents of that file before parsing. Supports comments and quoting, nested files with cycle detection, escaping with a doubled prefix, stopping at --, a custom prefix character, and usage errors for unreadable files.",
+ "difficulty": "hard",
+ "files_touched": ["src/click/core.py"],
+ "tags": ["argv", "context-settings", "files"],
+ "generator": "claude-opus-5-5 (Claude Code session, cached)"
+}

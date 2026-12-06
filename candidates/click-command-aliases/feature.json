@@ -1,0 +1,10 @@
+{
+ "id": "click-command-aliases",
+ "title": "Command aliases for subcommands in groups",
+ "category": "dispatch",
+ "summary": "Commands accept an aliases sequence. Groups resolve a subcommand by its registered name or any alias, always report the canonical name, list aliases in help, and refuse registrations whose names or aliases collide.",
+ "difficulty": "medium",
+ "files_touched": ["src/click/core.py"],
+ "tags": ["group", "subcommand", "help", "dispatch"],
+ "generator": "claude-opus-5-5 (Claude Code session, cached)"
+}

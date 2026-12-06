@@ -1,0 +1,10 @@
+{
+ "id": "click-option-conflicts",
+ "title": "Mutually exclusive options via conflicts_with",
+ "category": "cross-validation",
+ "summary": "Options accept conflicts_with, a sequence of other parameter names. After parsing, a usage error is raised if the option and a conflicting parameter were both explicitly supplied (command line or environment). Defaults and default_map values do not count, resilient parsing skips the check, and unknown targets are programming errors.",
+ "difficulty": "medium",
+ "files_touched": ["src/click/core.py"],
+ "tags": ["options", "validation", "usage-error"],
+ "generator": "claude-opus-5-5 (Claude Code session, cached)"
+}

@@ -1,0 +1,107 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..92821e6 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -79,6 +79,63 @@ def _complete_visible_commands(
+                 yield name, command
+ 
+ 
++def _expand_response_files(ctx: Context, args: list[str], prefix: str) -> list[str]:
++    """Replace every ``<prefix>path`` argument with the arguments read from
++    ``path``. File contents are split like a POSIX shell would, ``#`` starts
++    a comment, and response files may include other response files.
++    ``<prefix><prefix>text`` is passed through as the literal
++    ``<prefix>text``. Nothing after a ``--`` argument is expanded.
++    """
++    import shlex
++
++    out: list[str] = []
++    state = {"done": False}
++
++    def expand(items: list[str], stack: tuple[str, ...]) -> None:
++        for item in items:
++            if state["done"] or not isinstance(item, str):
++                out.append(item)
++                continue
++
++            if item == "--":
++                state["done"] = True
++                out.append(item)
++                continue
++
++            if len(item) <= 1 or not item.startswith(prefix):
++                out.append(item)
++                continue
++
++            if item.startswith(prefix * 2):
++                out.append(item[1:])
++                continue
++
++            path = item[1:]
++            key = os.path.abspath(path)
++
++            if key in stack:
++                raise UsageError(
++                    _("Response file {path!r} includes itself.").format(path=path),
++                    ctx=ctx,
++                )
++
++            try:
++                with open(path, encoding="utf-8") as f:
++                    content = f.read()
++            except OSError as e:
++                raise UsageError(
++                    _("Could not read response file {path!r}: {error}").format(
++                        path=path, error=e.strerror
++                    ),
++                    ctx=ctx,
++                ) from None
++
++            expand(shlex.split(content, comments=True), (*stack, key))
++
++    expand(args, ())
++    return out
++
++
+ def _check_nested_chain(
+     base_command: Group, cmd_name: str, cmd: Command, register: bool = False
+ ) -> None:
+@@ -360,6 +417,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        response_file_prefix: str | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +565,18 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if response_file_prefix is None and parent is not None:
++            response_file_prefix = parent.response_file_prefix
++
++        if response_file_prefix is not None and len(response_file_prefix) != 1:
++            raise ValueError("'response_file_prefix' must be a single character.")
++
++        #: When set, a command line argument starting with this character
++        #: is replaced by the arguments read from the named file.
++        #:
++        #: .. versionadded:: 8.6
++        self.response_file_prefix: str | None = response_file_prefix
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -1361,6 +1431,11 @@ class Command:
+         ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+ 
+         with ctx.scope(cleanup=False):
++            # Response files are expanded once, for the whole command line,
++            # by the outermost command. Subcommands receive expanded args.
++            if parent is None and ctx.response_file_prefix is not None:
++                args = _expand_response_files(ctx, list(args), ctx.response_file_prefix)
++
+             self.parse_args(ctx, args)
+         return ctx
+ 

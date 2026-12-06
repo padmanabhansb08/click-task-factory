@@ -1,0 +1,63 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..7bb0bb4 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1294,17 +1294,32 @@ class Command:
+                 formatter.write_text(text)
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+-        """Writes all the options into the formatter if they exist."""
++        """Writes all the options into the formatter if they exist.
++
++        .. versionchanged:: 8.6
++            Options with a ``help_group`` are listed in their own section,
++            after the default "Options" section, in order of first use.
++        """
+         opts = []
++        groups: dict[str, list[tuple[str, str]]] = {}
+         for param in self.get_params(ctx):
+             rv = param.get_help_record(ctx)
+             if rv is not None and not isinstance(param, Argument):
+-                opts.append(rv)
++                group = getattr(param, "help_group", None)
++
++                if group is None:
++                    opts.append(rv)
++                else:
++                    groups.setdefault(group, []).append(rv)
+ 
+         if opts:
+             with formatter.section(_("Options")):
+                 formatter.write_dl(opts)
+ 
++        for heading, rows in groups.items():
++            with formatter.section(heading):
++                formatter.write_dl(rows)
++
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all arguments into the formatter, if at least one is documented.
+ 
+@@ -2999,6 +3014,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3026,15 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        if help_group is not None and not help_group.strip():
++            raise ValueError("'help_group' must be a non-empty string.")
++
++        #: The heading of the help section this option is listed under.
++        #: ``None`` lists it in the default "Options" section.
++        #:
++        #: .. versionadded:: 8.6
++        self.help_group: str | None = help_group
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:

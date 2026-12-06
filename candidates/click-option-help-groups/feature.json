@@ -1,0 +1,10 @@
+{
+ "id": "click-option-help-groups",
+ "title": "Group options under custom headings in --help",
+ "category": "help-rendering",
+ "summary": "Options accept help_group, a section heading. --help lists ungrouped options in the default Options section first, then one section per group in order of first appearance, keeping declaration order and skipping hidden options and empty groups. Parsing is unaffected.",
+ "difficulty": "easy",
+ "files_touched": ["src/click/core.py"],
+ "tags": ["help", "formatting", "options"],
+ "generator": "claude-opus-5-5 (Claude Code session, cached)"
+}

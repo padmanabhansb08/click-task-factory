@@ -1,0 +1,32 @@
+# Task factory configuration. Every path is relative to this file.
+
+[repo]
+name = "pallets/click"
+url = "https://github.com/pallets/click.git"
+base_ref = "8.5.1"                                          # release tag
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"    # full 40-char hash of 8.5.1
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+source_prefix = "src/"
+tests_dir = "tests"
+python_image = "python:3.12-slim"
+pytest_version = "9.2.0"
+
+[pipeline]
+target_tasks = 5
+# "replay": rebuild from the candidates/ cache (no API key needed, fully reproducible)
+# "anthropic": generate new candidates with a model, validate, retry on failure
+generator = "replay"
+model = "claude-opus-5-5"
+max_attempts = 3
+# "docker" runs validation inside the task image (what Harbor uses); "local" uses a venv
+validation_backend = "docker"
+mutants_per_task = 12
+determinism_reruns = 3
+
+[paths]
+work = "work/factory"
+candidates = "candidates"
+tasks = "tasks"
+reports = "reports"
