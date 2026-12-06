@@ -101,9 +101,13 @@ tasks/<id>/
 
 ## Tools and models used
 
-- **Claude Code (Claude Opus 5.5, `claude-opus-5-5`)** wrote the pipeline
+- **Claude Code with Claude Opus 5.5 (`claude-opus-5-5`)** wrote the pipeline
   code and generated the five cached candidates in `candidates/`: feature
   ideas, instructions, tests and reference patches.
+- **Claude Code with Claude Sonnet 5.5 (`claude-sonnet-5-5`)** was used in the
+  same session for the first analysis of the guide, and later to run the
+  validation and Harbor checks, write the summary report, edit the
+  documentation and set up git. It did not write any task content.
 - The pipeline's `anthropic` generator mode is configured for
-  `claude-opus-5-5`.
+  `claude-opus-5-5`. It was not run for the shipped tasks.
 - Harbor 0.25.0, Docker, pytest 9.2.0 and Python 3.12.

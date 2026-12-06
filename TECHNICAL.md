@@ -156,9 +156,13 @@ regression test fails. They are not crashes. Each run's `grading.json` is under
   instructions, tests and reference implementations. It did this in an
   interactive session acting as the "propose → implement" stage. The
   pipeline then validated and packaged them with no further edits.
+- **Claude Code with Claude Sonnet 5.5 (`claude-sonnet-5-5`)** was used in the
+  same session for the first analysis of the guide, and later to run the
+  validation and Harbor checks, write the summary report, edit the
+  documentation and set up git. It did not write any task content.
 - The pipeline's `anthropic` generator targets `claude-opus-5-5` through the
   Messages API. It is included for generating further batches. The shipped
-  tasks come from the `replay` cache.
+  tasks come from the `replay` cache; the generator mode was not run for them.
 
 ## 8. Limitations
 
