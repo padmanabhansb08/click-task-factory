@@ -1,0 +1,17 @@
+[
+ "tests/test_feature_click_command_aliases.py::test_alias_conflicting_with_existing_command_rejected",
+ "tests/test_feature_click_command_aliases.py::test_alias_on_nested_group",
+ "tests/test_feature_click_command_aliases.py::test_alias_used_by_two_commands_rejected",
+ "tests/test_feature_click_command_aliases.py::test_alias_works_in_chain_mode",
+ "tests/test_feature_click_command_aliases.py::test_aliases_are_stored_as_tuple",
+ "tests/test_feature_click_command_aliases.py::test_aliases_default_to_empty_tuple",
+ "tests/test_feature_click_command_aliases.py::test_command_name_conflicting_with_existing_alias_rejected",
+ "tests/test_feature_click_command_aliases.py::test_command_reachable_by_name_and_alias[del]",
+ "tests/test_feature_click_command_aliases.py::test_command_reachable_by_name_and_alias[remove]",
+ "tests/test_feature_click_command_aliases.py::test_command_reachable_by_name_and_alias[rm]",
+ "tests/test_feature_click_command_aliases.py::test_get_command_resolves_alias",
+ "tests/test_feature_click_command_aliases.py::test_help_lists_aliases_next_to_name",
+ "tests/test_feature_click_command_aliases.py::test_list_commands_only_canonical_names",
+ "tests/test_feature_click_command_aliases.py::test_reregistering_same_command_is_allowed",
+ "tests/test_feature_click_command_aliases.py::test_unknown_command_still_errors"
+]

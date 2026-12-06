@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-06__21-42-06",
+    "jobs_dir": "C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-response-files\\nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-response-files"
+        }
+    ]
+}

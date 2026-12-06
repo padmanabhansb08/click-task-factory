@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-06__21-32-23",
+    "jobs_dir": "C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-duration-type\\nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-duration-type"
+        }
+    ]
+}

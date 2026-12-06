@@ -1,0 +1,28 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 13,
+    "passed": 0
+  },
+  "pass_to_pass": {
+    "total": 2435,
+    "failed": 0
+  },
+  "failed_feature_tests": [
+    "tests/test_feature_click_option_conflicts.py::test_both_on_command_line_fails",
+    "tests/test_feature_click_option_conflicts.py::test_conflict_declared_on_one_side_only_is_enough",
+    "tests/test_feature_click_option_conflicts.py::test_conflict_is_detected_regardless_of_order",
+    "tests/test_feature_click_option_conflicts.py::test_conflict_with_argument",
+    "tests/test_feature_click_option_conflicts.py::test_conflicts_default_empty",
+    "tests/test_feature_click_option_conflicts.py::test_conflicts_stored_as_tuple",
+    "tests/test_feature_click_option_conflicts.py::test_default_map_does_not_count",
+    "tests/test_feature_click_option_conflicts.py::test_default_value_does_not_count",
+    "tests/test_feature_click_option_conflicts.py::test_each_option_alone_is_fine",
+    "tests/test_feature_click_option_conflicts.py::test_environment_value_counts_as_supplied",
+    "tests/test_feature_click_option_conflicts.py::test_explicit_value_equal_to_default_still_counts",
+    "tests/test_feature_click_option_conflicts.py::test_resilient_parsing_skips_check",
+    "tests/test_feature_click_option_conflicts.py::test_unknown_conflict_target_is_a_programming_error"
+  ],
+  "failed_regression_tests": [],
+  "test_restore_ok": true
+}

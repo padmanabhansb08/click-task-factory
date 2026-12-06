@@ -1,0 +1,184 @@
+{
+  "tasks": {
+    "click-command-aliases": {
+      "title": "Command aliases for subcommands in groups",
+      "category": "dispatch",
+      "attempts": 1,
+      "validation_ok": true,
+      "backend": "docker",
+      "counts": {
+        "feature_tests": 16,
+        "fail_to_pass": 15,
+        "pass_to_pass": 2435,
+        "base_suite_passed": 2434
+      },
+      "mutation_score": 1.0,
+      "mutation_killed": 12,
+      "mutation_total": 12,
+      "failed_checks": [],
+      "task_dir": "tasks\\click-command-aliases",
+      "harbor": {
+        "nop": {
+          "reward": 0.0,
+          "expected": 0.0,
+          "ok": true,
+          "exit_code": 0,
+          "elapsed_sec": 71.1,
+          "command": "harbor run -p C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-command-aliases -a nop -k 1 -o C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-command-aliases\\nop --no-delete -y"
+        },
+        "oracle": {
+          "reward": 1.0,
+          "expected": 1.0,
+          "ok": true,
+          "exit_code": 0,
+          "elapsed_sec": 76.3,
+          "command": "harbor run -p C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-command-aliases -a oracle -k 1 -o C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-command-aliases\\oracle --no-delete -y"
+        }
+      }
+    },
+    "click-duration-type": {
+      "title": "Duration parameter type (1h30m -> timedelta)",
+      "category": "value-parsing",
+      "attempts": 1,
+      "validation_ok": true,
+      "backend": "docker",
+      "counts": {
+        "feature_tests": 33,
+        "fail_to_pass": 33,
+        "pass_to_pass": 2434,
+        "base_suite_passed": 2434
+      },
+      "mutation_score": 1.0,
+      "mutation_killed": 12,
+      "mutation_total": 12,
+      "failed_checks": [],
+      "task_dir": "tasks\\click-duration-type",
+      "harbor": {
+        "nop": {
+          "reward": 0.0,
+          "expected": 0.0,
+          "ok": true,
+          "exit_code": 0,
+          "elapsed_sec": 74.4,
+          "command": "harbor run -p C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-duration-type -a nop -k 1 -o C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-duration-type\\nop --no-delete -y"
+        },
+        "oracle": {
+          "reward": 1.0,
+          "expected": 1.0,
+          "ok": true,
+          "exit_code": 0,
+          "elapsed_sec": 71.0,
+          "command": "harbor run -p C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-duration-type -a oracle -k 1 -o C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-duration-type\\oracle --no-delete -y"
+        }
+      }
+    },
+    "click-option-conflicts": {
+      "title": "Mutually exclusive options via conflicts_with",
+      "category": "cross-validation",
+      "attempts": 1,
+      "validation_ok": true,
+      "backend": "docker",
+      "counts": {
+        "feature_tests": 14,
+        "fail_to_pass": 13,
+        "pass_to_pass": 2435,
+        "base_suite_passed": 2434
+      },
+      "mutation_score": 1.0,
+      "mutation_killed": 12,
+      "mutation_total": 12,
+      "failed_checks": [],
+      "task_dir": "tasks\\click-option-conflicts",
+      "harbor": {
+        "nop": {
+          "reward": 0.0,
+          "expected": 0.0,
+          "ok": true,
+          "exit_code": 0,
+          "elapsed_sec": 74.6,
+          "command": "harbor run -p C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-option-conflicts -a nop -k 1 -o C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-option-conflicts\\nop --no-delete -y"
+        },
+        "oracle": {
+          "reward": 1.0,
+          "expected": 1.0,
+          "ok": true,
+          "exit_code": 0,
+          "elapsed_sec": 71.9,
+          "command": "harbor run -p C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-option-conflicts -a oracle -k 1 -o C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-option-conflicts\\oracle --no-delete -y"
+        }
+      }
+    },
+    "click-option-help-groups": {
+      "title": "Group options under custom headings in --help",
+      "category": "help-rendering",
+      "attempts": 1,
+      "validation_ok": true,
+      "backend": "docker",
+      "counts": {
+        "feature_tests": 10,
+        "fail_to_pass": 10,
+        "pass_to_pass": 2434,
+        "base_suite_passed": 2434
+      },
+      "mutation_score": 1.0,
+      "mutation_killed": 6,
+      "mutation_total": 6,
+      "failed_checks": [],
+      "task_dir": "tasks\\click-option-help-groups",
+      "harbor": {
+        "nop": {
+          "reward": 0.0,
+          "expected": 0.0,
+          "ok": true,
+          "exit_code": 0,
+          "elapsed_sec": 64.4,
+          "command": "harbor run -p C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-option-help-groups -a nop -k 1 -o C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-option-help-groups\\nop --no-delete -y"
+        },
+        "oracle": {
+          "reward": 1.0,
+          "expected": 1.0,
+          "ok": true,
+          "exit_code": 0,
+          "elapsed_sec": 71.7,
+          "command": "harbor run -p C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-option-help-groups -a oracle -k 1 -o C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-option-help-groups\\oracle --no-delete -y"
+        }
+      }
+    },
+    "click-response-files": {
+      "title": "Response files: expand @file arguments into the command line",
+      "category": "argv-preprocessing",
+      "attempts": 1,
+      "validation_ok": true,
+      "backend": "docker",
+      "counts": {
+        "feature_tests": 17,
+        "fail_to_pass": 16,
+        "pass_to_pass": 2435,
+        "base_suite_passed": 2434
+      },
+      "mutation_score": 1.0,
+      "mutation_killed": 12,
+      "mutation_total": 12,
+      "failed_checks": [],
+      "task_dir": "tasks\\click-response-files",
+      "harbor": {
+        "nop": {
+          "reward": 0.0,
+          "expected": 0.0,
+          "ok": true,
+          "exit_code": 0,
+          "elapsed_sec": 69.2,
+          "command": "harbor run -p C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-response-files -a nop -k 1 -o C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-response-files\\nop --no-delete -y"
+        },
+        "oracle": {
+          "reward": 1.0,
+          "expected": 1.0,
+          "ok": true,
+          "exit_code": 0,
+          "elapsed_sec": 69.7,
+          "command": "harbor run -p C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-response-files -a oracle -k 1 -o C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-response-files\\oracle --no-delete -y"
+        }
+      }
+    }
+  }
+}

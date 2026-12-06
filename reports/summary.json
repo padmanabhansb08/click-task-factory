@@ -1,0 +1,67 @@
+[
+  {
+    "task": "click-command-aliases",
+    "category": "dispatch",
+    "title": "Command aliases for subcommands in groups",
+    "f2p": 15,
+    "p2p": 2435,
+    "mutation": "12/12",
+    "mutation_score": 1.0,
+    "local_validation": "pass",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "matrix_ok": true
+  },
+  {
+    "task": "click-duration-type",
+    "category": "value-parsing",
+    "title": "Duration parameter type (1h30m -> timedelta)",
+    "f2p": 33,
+    "p2p": 2434,
+    "mutation": "12/12",
+    "mutation_score": 1.0,
+    "local_validation": "pass",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "matrix_ok": true
+  },
+  {
+    "task": "click-option-conflicts",
+    "category": "cross-validation",
+    "title": "Mutually exclusive options via conflicts_with",
+    "f2p": 13,
+    "p2p": 2435,
+    "mutation": "12/12",
+    "mutation_score": 1.0,
+    "local_validation": "pass",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "matrix_ok": true
+  },
+  {
+    "task": "click-option-help-groups",
+    "category": "help-rendering",
+    "title": "Group options under custom headings in --help",
+    "f2p": 10,
+    "p2p": 2434,
+    "mutation": "6/6",
+    "mutation_score": 1.0,
+    "local_validation": "pass",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "matrix_ok": true
+  },
+  {
+    "task": "click-response-files",
+    "category": "argv-preprocessing",
+    "title": "Response files: expand @file arguments into the command line",
+    "f2p": 16,
+    "p2p": 2435,
+    "mutation": "12/12",
+    "mutation_score": 1.0,
+    "local_validation": "pass",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "matrix_ok": true
+  }
+]

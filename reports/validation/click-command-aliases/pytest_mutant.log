@@ -1,0 +1,130 @@
+.FF...F..F...FFF                                                         [100%]
+=================================== FAILURES ===================================
+_________________ test_command_reachable_by_name_and_alias[rm] _________________
+
+token = 'rm'
+
+    @pytest.mark.parametrize("token", ["remove", "rm", "del"])
+    def test_command_reachable_by_name_and_alias(token):
+        result = CliRunner().invoke(_make_cli(), [token, "x"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
+E         Try 'cli --help' for help.
+E         
+E         Error: No such command 'rm'.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_feature_click_command_aliases.py:30: AssertionError
+________________ test_command_reachable_by_name_and_alias[del] _________________
+
+token = 'del'
+
+    @pytest.mark.parametrize("token", ["remove", "rm", "del"])
+    def test_command_reachable_by_name_and_alias(token):
+        result = CliRunner().invoke(_make_cli(), [token, "x"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
+E         Try 'cli --help' for help.
+E         
+E         Error: No such command 'del'.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_feature_click_command_aliases.py:30: AssertionError
+_______________________ test_get_command_resolves_alias ________________________
+
+    def test_get_command_resolves_alias():
+        cli = _make_cli()
+        ctx = click.Context(cli)
+>       assert cli.get_command(ctx, "rm") is cli.commands["remove"]
+E       AssertionError: assert None is <Command remove>
+E        +  where None = get_command(<click.core.Context object at 0x7203c66b9c70>, 'rm')
+E        +    where get_command = <Group cli>.get_command
+
+tests/test_feature_click_command_aliases.py:55: AssertionError
+______________________ test_unknown_command_still_errors _______________________
+
+    def test_unknown_command_still_errors():
+        result = CliRunner().invoke(_make_cli(), ["rmm", "x"])
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result KeyError(None)>.exit_code
+
+tests/test_feature_click_command_aliases.py:75: AssertionError
+__________________ test_reregistering_same_command_is_allowed __________________
+
+    def test_reregistering_same_command_is_allowed():
+        cli = _make_cli()
+        cli.add_command(cli.commands["remove"])
+>       assert cli.get_command(click.Context(cli), "del") is cli.commands["remove"]
+E       AssertionError: assert None is <Command remove>
+E        +  where None = get_command(<click.core.Context object at 0x7203c66b99d0>, 'del')
+E        +    where get_command = <Group cli>.get_command
+E        +    and   <click.core.Context object at 0x7203c66b99d0> = <class 'click.core.Context'>(<Group cli>)
+E        +      where <class 'click.core.Context'> = click.Context
+
+tests/test_feature_click_command_aliases.py:100: AssertionError
+__________________________ test_alias_on_nested_group __________________________
+
+    def test_alias_on_nested_group():
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.group(aliases=["cfg"])
+        def config():
+            pass
+    
+        @config.command("list", aliases=["ls"])
+        def list_():
+            click.echo("listing")
+    
+        result = CliRunner().invoke(cli, ["cfg", "ls"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
+E         Try 'cli --help' for help.
+E         
+E         Error: No such command 'cfg'. Did you mean 'config'?
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_feature_click_command_aliases.py:117: AssertionError
+________________________ test_alias_works_in_chain_mode ________________________
+
+    def test_alias_works_in_chain_mode():
+        @click.group(chain=True)
+        def cli():
+            pass
+    
+        @cli.command(aliases=["a"])
+        def alpha():
+            click.echo("alpha")
+    
+        @cli.command(aliases=["b"])
+        def beta():
+            click.echo("beta")
+    
+        result = CliRunner().invoke(cli, ["a", "b", "alpha"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: cli [OPTIONS] COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...
+E         Try 'cli --help' for help.
+E         
+E         Error: No such command 'a'.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_feature_click_command_aliases.py:135: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_click_command_aliases.py::test_command_reachable_by_name_and_alias[rm]
+FAILED tests/test_feature_click_command_aliases.py::test_command_reachable_by_name_and_alias[del]
+FAILED tests/test_feature_click_command_aliases.py::test_get_command_resolves_alias
+FAILED tests/test_feature_click_command_aliases.py::test_unknown_command_still_errors
+FAILED tests/test_feature_click_command_aliases.py::test_reregistering_same_command_is_allowed
+FAILED tests/test_feature_click_command_aliases.py::test_alias_on_nested_group
+FAILED tests/test_feature_click_command_aliases.py::test_alias_works_in_chain_mode
+7 failed, 9 passed in 0.60s

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-command-aliases"
+    },
+    "trial_name": "click-command-aliases__MZ6CepM",
+    "trials_dir": "C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-command-aliases\\oracle\\2026-12-06__21-36-05",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d324ec42-c798-47fd-a934-58e0651f5fd6"
+}

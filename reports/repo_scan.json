@@ -1,0 +1,736 @@
+{
+ "modules": {
+  "src/click/__init__.py": {
+   "lines": 144,
+   "classes": {},
+   "functions": []
+  },
+  "src/click/_compat.py": {
+   "lines": 590,
+   "classes": {
+    "_NonClosingTextIOWrapper": [
+     "isatty"
+    ],
+    "_FixupStream": [
+     "read1",
+     "readable",
+     "writable",
+     "seekable"
+    ],
+    "_AtomicFile": [
+     "name",
+     "close"
+    ]
+   },
+   "functions": [
+    "is_ascii_encoding",
+    "get_best_encoding",
+    "get_binary_stdin",
+    "get_binary_stdout",
+    "get_binary_stderr",
+    "get_text_stdin",
+    "get_text_stdout",
+    "get_text_stderr",
+    "open_stream",
+    "strip_ansi",
+    "should_strip_ansi",
+    "term_len",
+    "isatty"
+   ]
+  },
+  "src/click/_termui_impl.py": {
+   "lines": 970,
+   "classes": {
+    "ProgressBar": [
+     "render_finish",
+     "pct",
+     "time_per_iteration",
+     "eta",
+     "format_eta",
+     "format_pos",
+     "format_pct",
+     "format_bar",
+     "format_progress_line",
+     "render_progress",
+     "make_step",
+     "update",
+     "finish",
+     "generator"
+    ],
+    "_PagerWriter": [
+     "write",
+     "writelines",
+     "flush",
+     "close"
+    ],
+    "Editor": [
+     "get_editor",
+     "edit_files",
+     "edit",
+     "edit",
+     "edit"
+    ]
+   },
+   "functions": [
+    "get_pager_file",
+    "open_url"
+   ]
+  },
+  "src/click/_textwrap.py": {
+   "lines": 188,
+   "classes": {
+    "TextWrapper": [
+     "_handle_long_word",
+     "_wrap_chunks",
+     "extra_indent",
+     "indent_only"
+    ]
+   },
+   "functions": []
+  },
+  "src/click/_utils.py": {
+   "lines": 45,
+   "classes": {
+    "Sentinel": []
+   },
+   "functions": []
+  },
+  "src/click/_winconsole.py": {
+   "lines": 292,
+   "classes": {
+    "_WindowsConsoleRawIOBase": [
+     "isatty"
+    ],
+    "_WindowsConsoleReader": [
+     "readable",
+     "readinto"
+    ],
+    "_WindowsConsoleWriter": [
+     "writable",
+     "_get_error_message",
+     "write"
+    ],
+    "ConsoleStream": [
+     "name",
+     "write",
+     "writelines",
+     "isatty"
+    ]
+   },
+   "functions": []
+  },
+  "src/click/core.py": {
+   "lines": 3825,
+   "classes": {
+    "ParameterSource": [],
+    "Context": [
+     "protected_args",
+     "to_info_dict",
+     "scope",
+     "meta",
+     "make_formatter",
+     "with_resource",
+     "call_on_close",
+     "close",
+     "_close_with_exception_info",
+     "command_path",
+     "find_root",
+     "find_object",
+     "ensure_object",
+     "_default_map_has",
+     "lookup_default",
+     "lookup_default",
+     "lookup_default",
+     "fail",
+     "abort",
+     "exit",
+     "get_usage",
+     "get_help",
+     "_make_sub_context",
+     "invoke",
+     "invoke",
+     "invoke",
+     "forward",
+     "set_parameter_source",
+     "get_parameter_source"
+    ],
+    "Command": [
+     "to_info_dict",
+     "get_usage",
+     "get_params",
+     "format_usage",
+     "collect_usage_pieces",
+     "get_help_option_names",
+     "get_help_option",
+     "make_parser",
+     "get_help",
+     "get_short_help_str",
+     "format_help",
+     "format_help_text",
+     "format_options",
+     "format_arguments",
+     "format_epilog",
+     "make_context",
+     "parse_args",
+     "invoke",
+     "shell_complete",
+     "main",
+     "main",
+     "main",
+     "_main_shell_completion"
+    ],
+    "_FakeSubclassCheck": [],
+    "_BaseCommand": [],
+    "Group": [
+     "to_info_dict",
+     "add_command",
+     "command",
+     "command",
+     "command",
+     "group",
+     "group",
+     "group",
+     "result_callback",
+     "get_command",
+     "list_commands",
+     "collect_usage_pieces",
+     "format_options",
+     "format_commands",
+     "parse_args",
+     "invoke",
+     "resolve_command",
+     "shell_complete"
+    ],
+    "_MultiCommand": [],
+    "CommandCollection": [
+     "add_source",
+     "get_command",
+     "list_commands"
+    ],
+    "Parameter": [
+     "_hide_unset",
+     "to_info_dict",
+     "_parse_decls",
+     "human_readable_name",
+     "make_metavar",
+     "get_default",
+     "get_default",
+     "get_default",
+     "add_to_parser",
+     "consume_value",
+     "type_cast_value",
+     "value_is_missing",
+     "process_value",
+     "resolve_envvar_value",
+     "value_from_envvar",
+     "handle_parse_result",
+     "get_help_record",
+     "get_usage_pieces",
+     "get_error_hint",
+     "shell_complete"
+    ],
+    "Option": [
+     "is_bool_flag",
+     "flag_activation_value",
+     "_infer_flag_kind",
+     "_pick_type",
+     "_resolve_lazy_default",
+     "_validate",
+     "to_info_dict",
+     "get_default",
+     "get_error_hint",
+     "_parse_decls",
+     "add_to_parser",
+     "get_help_spec",
+     "get_help_record",
+     "get_help_extra",
+     "prompt_for_value",
+     "resolve_envvar_value",
+     "value_from_envvar",
+     "consume_value",
+     "process_value"
+    ],
+    "Argument": [
+     "human_readable_name",
+     "make_metavar",
+     "_parse_decls",
+     "get_usage_pieces",
+     "get_help_record",
+     "get_error_hint",
+     "add_to_parser"
+    ]
+   },
+   "functions": [
+    "batch",
+    "augment_usage_errors",
+    "iter_params_for_processing"
+   ]
+  },
+  "src/click/decorators.py": {
+   "lines": 625,
+   "classes": {},
+   "functions": [
+    "pass_context",
+    "pass_obj",
+    "make_pass_decorator",
+    "pass_meta_key",
+    "command",
+    "command",
+    "command",
+    "command",
+    "command",
+    "group",
+    "group",
+    "group",
+    "group",
+    "group",
+    "argument",
+    "option",
+    "confirmation_option",
+    "password_option",
+    "version_option",
+    "custom_version_option",
+    "help_option"
+   ]
+  },
+  "src/click/exceptions.py": {
+   "lines": 378,
+   "classes": {
+    "ClickException": [
+     "format_message",
+     "show"
+    ],
+    "UsageError": [
+     "show"
+    ],
+    "BadParameter": [
+     "format_message"
+    ],
+    "MissingParameter": [
+     "format_message"
+    ],
+    "NoSuchOption": [
+     "format_message"
+    ],
+    "NoSuchCommand": [
+     "format_message"
+    ],
+    "BadOptionUsage": [],
+    "BadArgumentUsage": [],
+    "NoArgsIsHelpError": [
+     "show"
+    ],
+    "FileError": [
+     "format_message"
+    ],
+    "Abort": [],
+    "Exit": []
+   },
+   "functions": []
+  },
+  "src/click/formatting.py": {
+   "lines": 320,
+   "classes": {
+    "HelpFormatter": [
+     "write",
+     "indent",
+     "dedent",
+     "write_usage",
+     "write_heading",
+     "write_paragraph",
+     "write_text",
+     "write_dl",
+     "section",
+     "indentation",
+     "getvalue"
+    ]
+   },
+   "functions": [
+    "measure_table",
+    "iter_rows",
+    "wrap_text",
+    "join_options"
+   ]
+  },
+  "src/click/globals.py": {
+   "lines": 67,
+   "classes": {},
+   "functions": [
+    "get_current_context",
+    "get_current_context",
+    "get_current_context",
+    "push_context",
+    "pop_context",
+    "resolve_color_default"
+   ]
+  },
+  "src/click/parser.py": {
+   "lines": 533,
+   "classes": {
+    "_Option": [
+     "takes_value",
+     "process"
+    ],
+    "_Argument": [
+     "process"
+    ],
+    "_ParsingState": [],
+    "_OptionParser": [
+     "add_option",
+     "add_argument",
+     "parse_args",
+     "_process_args_for_args",
+     "_process_args_for_options",
+     "_match_long_opt",
+     "_match_short_opt",
+     "_get_value_from_state",
+     "_process_opts"
+    ]
+   },
+   "functions": []
+  },
+  "src/click/shell_completion.py": {
+   "lines": 796,
+   "classes": {
+    "CompletionItem": [],
+    "_SourceVarsDict": [],
+    "ShellComplete": [
+     "func_name",
+     "source_vars",
+     "source",
+     "get_completion_args",
+     "get_completions",
+     "format_completion",
+     "complete"
+    ],
+    "BashComplete": [
+     "_check_version",
+     "source",
+     "get_completion_args",
+     "format_completion"
+    ],
+    "ZshComplete": [
+     "get_completion_args",
+     "format_completion"
+    ],
+    "FishComplete": [
+     "get_completion_args",
+     "format_completion"
+    ],
+    "PowerShellComplete": [
+     "get_completion_args",
+     "format_completion"
+    ]
+   },
+   "functions": [
+    "shell_complete",
+    "add_completion_class",
+    "get_completion_class",
+    "get_completion_class",
+    "get_completion_class",
+    "get_completion_class",
+    "get_completion_class",
+    "split_arg_string"
+   ]
+  },
+  "src/click/termui.py": {
+   "lines": 1024,
+   "classes": {},
+   "functions": [
+    "hidden_prompt_func",
+    "prompt",
+    "prompt",
+    "prompt",
+    "confirm",
+    "get_pager_file",
+    "echo_via_pager",
+    "progressbar",
+    "progressbar",
+    "progressbar",
+    "clear",
+    "style",
+    "unstyle",
+    "secho",
+    "edit",
+    "edit",
+    "edit",
+    "edit",
+    "launch",
+    "getchar",
+    "raw_terminal",
+    "pause"
+   ]
+  },
+  "src/click/testing.py": {
+   "lines": 796,
+   "classes": {
+    "EchoingStdin": [
+     "_echo",
+     "read",
+     "read1",
+     "readline",
+     "readlines"
+    ],
+    "_FDCapture": [
+     "start",
+     "stop"
+    ],
+    "BytesIOCopy": [
+     "flush",
+     "write"
+    ],
+    "StreamMixer": [],
+    "_NamedTextIOWrapper": [
+     "close",
+     "fileno",
+     "name",
+     "mode"
+    ],
+    "Result": [
+     "output",
+     "stdout",
+     "stderr"
+    ],
+    "CliRunner": [
+     "get_default_prog_name",
+     "make_env",
+     "isolation",
+     "invoke",
+     "isolated_filesystem"
+    ]
+   },
+   "functions": [
+    "make_input_stream"
+   ]
+  },
+  "src/click/types.py": {
+   "lines": 1437,
+   "classes": {
+    "ParamTypeInfoDict": [],
+    "ParamType": [
+     "to_info_dict",
+     "get_metavar",
+     "get_missing_message",
+     "convert",
+     "split_envvar_value",
+     "fail",
+     "shell_complete"
+    ],
+    "CompositeParamType": [
+     "arity"
+    ],
+    "FuncParamType": [
+     "to_info_dict",
+     "convert"
+    ],
+    "UnprocessedParamType": [
+     "convert"
+    ],
+    "StringParamType": [
+     "convert"
+    ],
+    "Choice": [
+     "to_info_dict",
+     "_normalized_mapping",
+     "normalize_choice",
+     "get_metavar",
+     "get_missing_message",
+     "convert",
+     "get_invalid_choice_message",
+     "shell_complete"
+    ],
+    "DateTimeInfoDict": [],
+    "DateTime": [
+     "to_info_dict",
+     "get_metavar",
+     "_try_to_convert_date",
+     "convert"
+    ],
+    "_NumberParamTypeBase": [
+     "convert"
+    ],
+    "_NumberRangeBase": [
+     "to_info_dict",
+     "convert",
+     "_clamp",
+     "_describe_range"
+    ],
+    "IntParamType": [],
+    "IntRange": [
+     "_clamp"
+    ],
+    "FloatParamType": [],
+    "FloatRange": [
+     "_clamp"
+    ],
+    "BoolParamType": [
+     "str_to_bool",
+     "convert"
+    ],
+    "UUIDParameterType": [
+     "convert"
+    ],
+    "FileInfoDict": [],
+    "File": [
+     "to_info_dict",
+     "resolve_lazy_flag",
+     "convert",
+     "shell_complete"
+    ],
+    "PathInfoDict": [],
+    "Path": [
+     "to_info_dict",
+     "coerce_path_result",
+     "convert",
+     "shell_complete"
+    ],
+    "TupleInfoDict": [],
+    "Tuple": [
+     "to_info_dict",
+     "name",
+     "arity",
+     "convert"
+    ],
+    "OptionHelpExtra": []
+   },
+   "functions": [
+    "convert_type",
+    "convert_type",
+    "convert_type",
+    "convert_type"
+   ]
+  },
+  "src/click/utils.py": {
+   "lines": 676,
+   "classes": {
+    "_LazyFile": [
+     "open",
+     "close",
+     "close_intelligently"
+    ],
+    "_KeepOpenFile": [],
+    "_PacifyFlushWrapper": [
+     "flush"
+    ]
+   },
+   "functions": [
+    "make_str",
+    "echo",
+    "open_file",
+    "format_filename",
+    "get_app_dir"
+   ]
+  }
+ },
+ "tests": [
+  "tests/test_abort_interrupt.py",
+  "tests/test_arguments.py",
+  "tests/test_basic.py",
+  "tests/test_chain.py",
+  "tests/test_command_decorators.py",
+  "tests/test_commands.py",
+  "tests/test_compat.py",
+  "tests/test_context.py",
+  "tests/test_custom_classes.py",
+  "tests/test_defaults.py",
+  "tests/test_deprecations.py",
+  "tests/test_exceptions/test_FileError.py",
+  "tests/test_formatting.py",
+  "tests/test_imports.py",
+  "tests/test_info_dict.py",
+  "tests/test_normalization.py",
+  "tests/test_options.py",
+  "tests/test_parser.py",
+  "tests/test_shell_completion.py",
+  "tests/test_stream_lifecycle.py",
+  "tests/test_termui.py",
+  "tests/test_testing.py",
+  "tests/test_types/test_Choice.py",
+  "tests/test_types/test_File.py",
+  "tests/test_types/test_FloatRange.py",
+  "tests/test_types/test_FuncParamType.py",
+  "tests/test_types/test_IntRange.py",
+  "tests/test_types/test_ParamType.py",
+  "tests/test_types/test_Path.py",
+  "tests/test_types/test_convert_type.py",
+  "tests/test_utils/test_KeepOpenFile.py",
+  "tests/test_utils/test_LazyFile.py",
+  "tests/test_utils/test__detect_program_name.py",
+  "tests/test_utils/test__expand_args.py",
+  "tests/test_utils/test_confirm.py",
+  "tests/test_utils/test_echo.py",
+  "tests/test_utils/test_echo_via_pager.py",
+  "tests/test_utils/test_format_filename.py",
+  "tests/test_utils/test_make_default_short_help.py",
+  "tests/test_utils/test_open_file.py",
+  "tests/test_utils/test_prompt.py",
+  "tests/test_utils/test_sentinel.py",
+  "tests/test_utils/test_style.py"
+ ],
+ "public_api": [
+  "Argument",
+  "Command",
+  "CommandCollection",
+  "Context",
+  "Group",
+  "Option",
+  "Parameter",
+  "ParameterSource",
+  "argument",
+  "command",
+  "confirmation_option",
+  "custom_version_option",
+  "group",
+  "help_option",
+  "make_pass_decorator",
+  "option",
+  "pass_context",
+  "pass_obj",
+  "password_option",
+  "version_option",
+  "Abort",
+  "BadArgumentUsage",
+  "BadOptionUsage",
+  "BadParameter",
+  "ClickException",
+  "FileError",
+  "MissingParameter",
+  "NoSuchCommand",
+  "NoSuchOption",
+  "UsageError",
+  "HelpFormatter",
+  "wrap_text",
+  "get_current_context",
+  "clear",
+  "confirm",
+  "echo_via_pager",
+  "edit",
+  "get_pager_file",
+  "getchar",
+  "launch",
+  "pause",
+  "progressbar",
+  "prompt",
+  "secho",
+  "style",
+  "unstyle",
+  "BOOL",
+  "Choice",
+  "DateTime",
+  "File",
+  "FLOAT",
+  "FloatRange",
+  "INT",
+  "IntRange",
+  "ParamType",
+  "Path",
+  "STRING",
+  "Tuple",
+  "UNPROCESSED",
+  "UUID",
+  "echo",
+  "format_filename",
+  "get_app_dir",
+  "open_file"
+ ]
+}

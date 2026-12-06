@@ -1,0 +1,126 @@
+...FFFF.F.....F.F                                                        [100%]
+=================================== FAILURES ===================================
+_____________________________ test_basic_expansion _____________________________
+
+workdir = <function workdir.<locals>.write at 0x7fec50ddc400>
+
+    def test_basic_expansion(workdir):
+        workdir("args.txt", "--name alice\n--verbose\n")
+        result = CliRunner().invoke(_make_cli(), ["@args.txt", "extra"])
+        assert result.exit_code == 0, result.output
+>       assert result.output == "name=['alice'] verbose=True rest=['extra']\n"
+E       assert "name=['extra...lse rest=[]\n" == "name=['alice...t=['extra']\n"
+E         
+E         - name=['alice'] verbose=True rest=['extra']
+E         + name=['extra'] verbose=False rest=[]
+
+/app/tests/test_feature_click_response_files.py:63: AssertionError
+___________________________ test_quotes_and_comments ___________________________
+
+workdir = <function workdir.<locals>.write at 0x7fec50ddc860>
+
+    def test_quotes_and_comments(workdir):
+        workdir("args.txt", '# a comment line\n--name "Ada Lovelace"  # trailing\n')
+        result = CliRunner().invoke(_make_cli(), ["@args.txt"])
+>       assert result.output == "name=['Ada Lovelace'] verbose=False rest=[]\n"
+E       assert 'Error: Optio...n argument.\n' == "name=['Ada L...lse rest=[]\n"
+E         
+E         - name=['Ada Lovelace'] verbose=False rest=[]
+E         + Error: Option '--name' requires an argument.
+
+/app/tests/test_feature_click_response_files.py:69: AssertionError
+________________________ test_expansion_keeps_position _________________________
+
+workdir = <function workdir.<locals>.write at 0x7fec50ddc180>
+
+    def test_expansion_keeps_position(workdir):
+        workdir("mid.txt", "--name b")
+        result = CliRunner().invoke(
+            _make_cli(), ["--name", "a", "@mid.txt", "--name", "c"]
+        )
+>       assert result.output == "name=['a', 'b', 'c'] verbose=False rest=[]\n"
+E       assert 'Error: Optio...n argument.\n' == "name=['a', '...lse rest=[]\n"
+E         
+E         - name=['a', 'b', 'c'] verbose=False rest=[]
+E         + Error: Option '--name' requires an argument.
+
+/app/tests/test_feature_click_response_files.py:77: AssertionError
+__________________________ test_nested_response_files __________________________
+
+workdir = <function workdir.<locals>.write at 0x7fec50ddda80>
+
+    def test_nested_response_files(workdir):
+        workdir("inner.txt", "--verbose")
+        workdir("outer.txt", "--name x @inner.txt")
+        result = CliRunner().invoke(_make_cli(), ["@outer.txt"])
+>       assert result.output == "name=['x'] verbose=True rest=[]\n"
+E       assert 'Error: Optio...n argument.\n' == "name=['x'] v...rue rest=[]\n"
+E         
+E         - name=['x'] verbose=True rest=[]
+E         + Error: Option '--name' requires an argument.
+
+/app/tests/test_feature_click_response_files.py:84: AssertionError
+_____________________ test_same_file_twice_is_not_a_cycle ______________________
+
+workdir = <function workdir.<locals>.write at 0x7fec50ddc900>
+
+    def test_same_file_twice_is_not_a_cycle(workdir):
+        workdir("v.txt", "--name v")
+        result = CliRunner().invoke(_make_cli(), ["@v.txt", "@v.txt"])
+        assert result.exit_code == 0, result.output
+>       assert result.output == "name=['v', 'v'] verbose=False rest=[]\n"
+E       assert "name=['--nam...lse rest=[]\n" == "name=['v', '...lse rest=[]\n"
+E         
+E         - name=['v', 'v'] verbose=False rest=[]
+E         ?        ^^^^^^
+E         + name=['--name'] verbose=False rest=[]
+E         ?        ^^^^^^
+
+/app/tests/test_feature_click_response_files.py:99: AssertionError
+___________________ test_subcommand_arguments_expanded_once ____________________
+
+workdir = <function workdir.<locals>.write at 0x7fec50ddf920>
+
+    def test_subcommand_arguments_expanded_once(workdir):
+        @click.group(context_settings={"response_file_prefix": "@"})
+        def cli():
+            pass
+    
+        @cli.command()
+        @click.argument("items", nargs=-1)
+        def show(items):
+            click.echo(repr(list(items)))
+    
+        workdir("sub.txt", "show one @@two")
+        result = CliRunner().invoke(cli, ["@sub.txt"])
+        assert result.exit_code == 0, result.output
+>       assert result.output == "['one', '@two']\n"
+E       assert '[]\n' == "['one', '@two']\n"
+E         
+E         - ['one', '@two']
+E         + []
+
+/app/tests/test_feature_click_response_files.py:147: AssertionError
+_____________________ test_relative_paths_resolve_from_cwd _____________________
+
+workdir = <function workdir.<locals>.write at 0x7fec50ddc0e0>
+
+    def test_relative_paths_resolve_from_cwd(workdir):
+        workdir("conf/args.txt", "--name fromdir")
+        result = CliRunner().invoke(_make_cli(), ["@conf/args.txt"])
+>       assert result.output == "name=['fromdir'] verbose=False rest=[]\n"
+E       assert 'Error: Optio...n argument.\n' == "name=['fromd...lse rest=[]\n"
+E         
+E         - name=['fromdir'] verbose=False rest=[]
+E         + Error: Option '--name' requires an argument.
+
+/app/tests/test_feature_click_response_files.py:167: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_click_response_files.py::test_basic_expansion - ass...
+FAILED tests/test_feature_click_response_files.py::test_quotes_and_comments
+FAILED tests/test_feature_click_response_files.py::test_expansion_keeps_position
+FAILED tests/test_feature_click_response_files.py::test_nested_response_files
+FAILED tests/test_feature_click_response_files.py::test_same_file_twice_is_not_a_cycle
+FAILED tests/test_feature_click_response_files.py::test_subcommand_arguments_expanded_once
+FAILED tests/test_feature_click_response_files.py::test_relative_paths_resolve_from_cwd
+7 failed, 10 passed in 0.55s

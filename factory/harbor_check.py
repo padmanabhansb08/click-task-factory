@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import time
@@ -54,8 +55,11 @@ def run_matrix(cfg: Config, task_dir: Path, log=print) -> dict:
         out.mkdir(parents=True, exist_ok=True)
         cmd = ["harbor", "run", "-p", str(task_dir), "-a", agent, "-k", "1", "-o", str(out), "--no-delete", "-y"]
         t0 = time.time()
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)
-        (out / "harbor_stdout.log").write_text(proc.stdout + "\n" + proc.stderr, encoding="utf-8")
+        env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
+        proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=3600, env=env)
+        (out / "harbor_stdout.log").write_text((proc.stdout or "") + "\n" + (proc.stderr or ""),
+                                               encoding="utf-8")
         reward = read_reward(out)
         ok = reward is not None and abs(reward - expected) < 1e-9
         results[agent] = {

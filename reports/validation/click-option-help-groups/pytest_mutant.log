@@ -1,0 +1,404 @@
+FFFFFFF.FF                                                               [100%]
+=================================== FAILURES ===================================
+_______________________ test_help_group_defaults_to_none _______________________
+
+    def test_help_group_defaults_to_none():
+>       assert click.Option(["--x"]).help_group is None
+               ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_click_option_help_groups.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Option x>, param_decls = ['--x'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False, help_group = None
+attrs = {}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        help_group: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+    
+>       if help_group is None and not help_group.strip():
+                                      ^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'strip'
+
+src/click/core.py:3029: AttributeError
+________________________ test_empty_help_group_rejected ________________________
+
+    def test_empty_help_group_rejected():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_feature_click_option_help_groups.py:39: Failed
+_________________ test_grouped_options_get_their_own_sections __________________
+
+    def test_grouped_options_get_their_own_sections():
+>       result = CliRunner().invoke(_make_cli(), ["--help"])
+                                    ^^^^^^^^^^^
+
+tests/test_feature_click_option_help_groups.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_click_option_help_groups.py:10: in _make_cli
+    @click.option("--verbose", is_flag=True, help="Chatty output.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Option verbose>, param_decls = ('--verbose',), show_default = None
+prompt = False, confirmation_prompt = False, prompt_required = True
+hide_input = False, is_flag = True, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None
+help = 'Chatty output.', hidden = False, show_choices = True
+show_envvar = False, deprecated = False, help_group = None, attrs = {}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        help_group: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+    
+>       if help_group is None and not help_group.strip():
+                                      ^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'strip'
+
+src/click/core.py:3029: AttributeError
+________________ test_ungrouped_options_stay_in_options_section ________________
+
+    def test_ungrouped_options_stay_in_options_section():
+>       sections = _sections(CliRunner().invoke(_make_cli(), ["--help"]).output)
+                                                ^^^^^^^^^^^
+
+tests/test_feature_click_option_help_groups.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_click_option_help_groups.py:10: in _make_cli
+    @click.option("--verbose", is_flag=True, help="Chatty output.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Option verbose>, param_decls = ('--verbose',), show_default = None
+prompt = False, confirmation_prompt = False, prompt_required = True
+hide_input = False, is_flag = True, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None
+help = 'Chatty output.', hidden = False, show_choices = True
+show_envvar = False, deprecated = False, help_group = None, attrs = {}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        help_group: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+    
+>       if help_group is None and not help_group.strip():
+                                      ^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'strip'
+
+src/click/core.py:3029: AttributeError
+_______________ test_section_order_default_first_then_first_use ________________
+
+    def test_section_order_default_first_then_first_use():
+>       output = CliRunner().invoke(_make_cli(), ["--help"]).output
+                                    ^^^^^^^^^^^
+
+tests/test_feature_click_option_help_groups.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_click_option_help_groups.py:10: in _make_cli
+    @click.option("--verbose", is_flag=True, help="Chatty output.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Option verbose>, param_decls = ('--verbose',), show_default = None
+prompt = False, confirmation_prompt = False, prompt_required = True
+hide_input = False, is_flag = True, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None
+help = 'Chatty output.', hidden = False, show_choices = True
+show_envvar = False, deprecated = False, help_group = None, attrs = {}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        help_group: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+    
+>       if help_group is None and not help_group.strip():
+                                      ^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'strip'
+
+src/click/core.py:3029: AttributeError
+_______________ test_options_keep_declaration_order_within_group _______________
+
+    def test_options_keep_declaration_order_within_group():
+>       sections = _sections(CliRunner().invoke(_make_cli(), ["--help"]).output)
+                                                ^^^^^^^^^^^
+
+tests/test_feature_click_option_help_groups.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_click_option_help_groups.py:10: in _make_cli
+    @click.option("--verbose", is_flag=True, help="Chatty output.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Option verbose>, param_decls = ('--verbose',), show_default = None
+prompt = False, confirmation_prompt = False, prompt_required = True
+hide_input = False, is_flag = True, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None
+help = 'Chatty output.', hidden = False, show_choices = True
+show_envvar = False, deprecated = False, help_group = None, attrs = {}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        help_group: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+    
+>       if help_group is None and not help_group.strip():
+                                      ^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'strip'
+
+src/click/core.py:3029: AttributeError
+_____________ test_hidden_options_excluded_and_empty_group_omitted _____________
+
+    def test_hidden_options_excluded_and_empty_group_omitted():
+>       output = CliRunner().invoke(_make_cli(), ["--help"]).output
+                                    ^^^^^^^^^^^
+
+tests/test_feature_click_option_help_groups.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_click_option_help_groups.py:10: in _make_cli
+    @click.option("--verbose", is_flag=True, help="Chatty output.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Option verbose>, param_decls = ('--verbose',), show_default = None
+prompt = False, confirmation_prompt = False, prompt_required = True
+hide_input = False, is_flag = True, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None
+help = 'Chatty output.', hidden = False, show_choices = True
+show_envvar = False, deprecated = False, help_group = None, attrs = {}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        help_group: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+    
+>       if help_group is None and not help_group.strip():
+                                      ^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'strip'
+
+src/click/core.py:3029: AttributeError
+___________________________ test_parsing_unaffected ____________________________
+
+    def test_parsing_unaffected():
+        @click.command()
+        @click.option("--host", help_group="Connection")
+        def cli(host):
+            click.echo(host)
+    
+        result = CliRunner().invoke(cli, ["--host", "example.org"])
+>       assert result.output == "example.org\n"
+E       AssertionError: assert '' == 'example.org\n'
+E         
+E         - example.org
+
+tests/test_feature_click_option_help_groups.py:103: AssertionError
+_____________ test_groups_on_group_command_before_commands_section _____________
+
+    def test_groups_on_group_command_before_commands_section():
+        @click.group()
+        @click.option("--profile", help_group="Config")
+        def cli(profile):
+            pass
+    
+        @cli.command()
+        def run():
+            pass
+    
+        output = CliRunner().invoke(cli, ["--help"]).output
+        headings = [h for h in _sections(output) if not h.startswith("Usage")]
+>       assert headings == ["Options", "Config", "Commands"]
+E       AssertionError: assert [] == ['Options', '...', 'Commands']
+E         
+E         Right contains 3 more items, first extra item: 'Options'
+E         Use -v to get more diff
+
+tests/test_feature_click_option_help_groups.py:118: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_click_option_help_groups.py::test_help_group_defaults_to_none
+FAILED tests/test_feature_click_option_help_groups.py::test_empty_help_group_rejected
+FAILED tests/test_feature_click_option_help_groups.py::test_grouped_options_get_their_own_sections
+FAILED tests/test_feature_click_option_help_groups.py::test_ungrouped_options_stay_in_options_section
+FAILED tests/test_feature_click_option_help_groups.py::test_section_order_default_first_then_first_use
+FAILED tests/test_feature_click_option_help_groups.py::test_options_keep_declaration_order_within_group
+FAILED tests/test_feature_click_option_help_groups.py::test_hidden_options_excluded_and_empty_group_omitted
+FAILED tests/test_feature_click_option_help_groups.py::test_parsing_unaffected
+FAILED tests/test_feature_click_option_help_groups.py::test_groups_on_group_command_before_commands_section
+9 failed, 1 passed in 1.90s

@@ -1,0 +1,238 @@
+.FFFFFFFFFFFFFFFF                                                        [100%]
+=================================== FAILURES ===================================
+_________________________ test_context_default_is_none _________________________
+
+    def test_context_default_is_none():
+        @click.command()
+        def cli():
+            pass
+    
+>       assert click.Context(cli).response_file_prefix is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'response_file_prefix'
+
+tests/test_feature_click_response_files.py:47: AttributeError
+_____________________ test_prefix_must_be_single_character _____________________
+
+    def test_prefix_must_be_single_character():
+        @click.command()
+        def cli():
+            pass
+    
+        with pytest.raises(ValueError):
+>           click.Context(cli, response_file_prefix="@@")
+E           TypeError: Context.__init__() got an unexpected keyword argument 'response_file_prefix'
+
+tests/test_feature_click_response_files.py:56: TypeError
+_____________________________ test_basic_expansion _____________________________
+
+workdir = <function workdir.<locals>.write at 0x7f44786b0040>
+
+    def test_basic_expansion(workdir):
+        workdir("args.txt", "--name alice\n--verbose\n")
+        result = CliRunner().invoke(_make_cli(), ["@args.txt", "extra"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'response_file_prefix'")>.exit_code
+
+/app/tests/test_feature_click_response_files.py:62: AssertionError
+___________________________ test_quotes_and_comments ___________________________
+
+workdir = <function workdir.<locals>.write at 0x7f44786b07c0>
+
+    def test_quotes_and_comments(workdir):
+        workdir("args.txt", '# a comment line\n--name "Ada Lovelace"  # trailing\n')
+        result = CliRunner().invoke(_make_cli(), ["@args.txt"])
+>       assert result.output == "name=['Ada Lovelace'] verbose=False rest=[]\n"
+E       assert '' == "name=['Ada L...lse rest=[]\n"
+E         
+E         - name=['Ada Lovelace'] verbose=False rest=[]
+
+/app/tests/test_feature_click_response_files.py:69: AssertionError
+________________________ test_expansion_keeps_position _________________________
+
+workdir = <function workdir.<locals>.write at 0x7f44786b02c0>
+
+    def test_expansion_keeps_position(workdir):
+        workdir("mid.txt", "--name b")
+        result = CliRunner().invoke(
+            _make_cli(), ["--name", "a", "@mid.txt", "--name", "c"]
+        )
+>       assert result.output == "name=['a', 'b', 'c'] verbose=False rest=[]\n"
+E       assert '' == "name=['a', '...lse rest=[]\n"
+E         
+E         - name=['a', 'b', 'c'] verbose=False rest=[]
+
+/app/tests/test_feature_click_response_files.py:77: AssertionError
+__________________________ test_nested_response_files __________________________
+
+workdir = <function workdir.<locals>.write at 0x7f44786b18a0>
+
+    def test_nested_response_files(workdir):
+        workdir("inner.txt", "--verbose")
+        workdir("outer.txt", "--name x @inner.txt")
+        result = CliRunner().invoke(_make_cli(), ["@outer.txt"])
+>       assert result.output == "name=['x'] verbose=True rest=[]\n"
+E       assert '' == "name=['x'] v...rue rest=[]\n"
+E         
+E         - name=['x'] verbose=True rest=[]
+
+/app/tests/test_feature_click_response_files.py:84: AssertionError
+_______________________ test_self_inclusion_is_an_error ________________________
+
+workdir = <function workdir.<locals>.write at 0x7f44786b16c0>
+
+    def test_self_inclusion_is_an_error(workdir):
+        workdir("a.txt", "@b.txt")
+        workdir("b.txt", "@a.txt")
+        result = CliRunner().invoke(_make_cli(), ["@a.txt"])
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'response_file_prefix'")>.exit_code
+
+/app/tests/test_feature_click_response_files.py:91: AssertionError
+_____________________ test_same_file_twice_is_not_a_cycle ______________________
+
+workdir = <function workdir.<locals>.write at 0x7f44786b0680>
+
+    def test_same_file_twice_is_not_a_cycle(workdir):
+        workdir("v.txt", "--name v")
+        result = CliRunner().invoke(_make_cli(), ["@v.txt", "@v.txt"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'response_file_prefix'")>.exit_code
+
+/app/tests/test_feature_click_response_files.py:98: AssertionError
+_______________________ test_missing_file_is_usage_error _______________________
+
+workdir = <function workdir.<locals>.write at 0x7f44786b19e0>
+
+    def test_missing_file_is_usage_error(workdir):
+        result = CliRunner().invoke(_make_cli(), ["@missing.txt"])
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'response_file_prefix'")>.exit_code
+
+/app/tests/test_feature_click_response_files.py:104: AssertionError
+________________________ test_double_prefix_is_literal _________________________
+
+    def test_double_prefix_is_literal():
+        result = CliRunner().invoke(_make_cli(), ["@@handle"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'response_file_prefix'")>.exit_code
+
+tests/test_feature_click_response_files.py:111: AssertionError
+_________________________ test_lone_prefix_is_literal __________________________
+
+    def test_lone_prefix_is_literal():
+        result = CliRunner().invoke(_make_cli(), ["@"])
+>       assert result.output == "name=[] verbose=False rest=['@']\n"
+E       assert '' == "name=[] verb... rest=['@']\n"
+E         
+E         - name=[] verbose=False rest=['@']
+
+tests/test_feature_click_response_files.py:117: AssertionError
+_____________________ test_no_expansion_after_double_dash ______________________
+
+workdir = <function workdir.<locals>.write at 0x7f44786b1580>
+
+    def test_no_expansion_after_double_dash(workdir):
+        workdir("args.txt", "--verbose")
+        result = CliRunner().invoke(
+            _make_cli(), ["@args.txt", "--", "@args.txt", "@@x", "plain"]
+        )
+>       assert result.output == "name=[] verbose=True rest=['@args.txt', '@@x', 'plain']\n"
+E       assert '' == "name=[] verb...', 'plain']\n"
+E         
+E         - name=[] verbose=True rest=['@args.txt', '@@x', 'plain']
+
+/app/tests/test_feature_click_response_files.py:125: AssertionError
+______________________________ test_custom_prefix ______________________________
+
+workdir = <function workdir.<locals>.write at 0x7f44786b1260>
+
+    def test_custom_prefix(workdir):
+        workdir("args.txt", "--verbose")
+        result = CliRunner().invoke(_make_cli(prefix="+"), ["+args.txt", "@args.txt"])
+>       assert result.output == "name=[] verbose=True rest=['@args.txt']\n"
+E       assert '' == "name=[] verb...@args.txt']\n"
+E         
+E         - name=[] verbose=True rest=['@args.txt']
+
+/app/tests/test_feature_click_response_files.py:131: AssertionError
+___________________ test_subcommand_arguments_expanded_once ____________________
+
+workdir = <function workdir.<locals>.write at 0x7f44786b2660>
+
+    def test_subcommand_arguments_expanded_once(workdir):
+        @click.group(context_settings={"response_file_prefix": "@"})
+        def cli():
+            pass
+    
+        @cli.command()
+        @click.argument("items", nargs=-1)
+        def show(items):
+            click.echo(repr(list(items)))
+    
+        workdir("sub.txt", "show one @@two")
+        result = CliRunner().invoke(cli, ["@sub.txt"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'response_file_prefix'")>.exit_code
+
+/app/tests/test_feature_click_response_files.py:146: AssertionError
+_______________________ test_subcontext_inherits_prefix ________________________
+
+    def test_subcontext_inherits_prefix():
+        @click.group(context_settings={"response_file_prefix": "@"})
+        def cli():
+            pass
+    
+        @cli.command()
+        @click.pass_context
+        def show(ctx):
+            click.echo(ctx.response_file_prefix)
+    
+        result = CliRunner().invoke(cli, ["show"])
+>       assert result.output == "@\n"
+E       AssertionError: assert '' == '@\n'
+E         
+E         - @
+
+tests/test_feature_click_response_files.py:161: AssertionError
+_____________________ test_relative_paths_resolve_from_cwd _____________________
+
+workdir = <function workdir.<locals>.write at 0x7f44786b2f20>
+
+    def test_relative_paths_resolve_from_cwd(workdir):
+        workdir("conf/args.txt", "--name fromdir")
+        result = CliRunner().invoke(_make_cli(), ["@conf/args.txt"])
+>       assert result.output == "name=['fromdir'] verbose=False rest=[]\n"
+E       assert '' == "name=['fromd...lse rest=[]\n"
+E         
+E         - name=['fromdir'] verbose=False rest=[]
+
+/app/tests/test_feature_click_response_files.py:167: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_click_response_files.py::test_context_default_is_none
+FAILED tests/test_feature_click_response_files.py::test_prefix_must_be_single_character
+FAILED tests/test_feature_click_response_files.py::test_basic_expansion - Ass...
+FAILED tests/test_feature_click_response_files.py::test_quotes_and_comments
+FAILED tests/test_feature_click_response_files.py::test_expansion_keeps_position
+FAILED tests/test_feature_click_response_files.py::test_nested_response_files
+FAILED tests/test_feature_click_response_files.py::test_self_inclusion_is_an_error
+FAILED tests/test_feature_click_response_files.py::test_same_file_twice_is_not_a_cycle
+FAILED tests/test_feature_click_response_files.py::test_missing_file_is_usage_error
+FAILED tests/test_feature_click_response_files.py::test_double_prefix_is_literal
+FAILED tests/test_feature_click_response_files.py::test_lone_prefix_is_literal
+FAILED tests/test_feature_click_response_files.py::test_no_expansion_after_double_dash
+FAILED tests/test_feature_click_response_files.py::test_custom_prefix - asser...
+FAILED tests/test_feature_click_response_files.py::test_subcommand_arguments_expanded_once
+FAILED tests/test_feature_click_response_files.py::test_subcontext_inherits_prefix
+FAILED tests/test_feature_click_response_files.py::test_relative_paths_resolve_from_cwd
+16 failed, 1 passed in 0.87s

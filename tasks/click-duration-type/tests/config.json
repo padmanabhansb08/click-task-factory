@@ -1,0 +1,5 @@
+{
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "tests_dir": "tests",
+ "feature_test_path": "tests/test_feature_click_duration_type.py"
+}

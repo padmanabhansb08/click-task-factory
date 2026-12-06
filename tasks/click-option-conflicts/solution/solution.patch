@@ -1,0 +1,82 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..a44e7f6 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1384,6 +1384,9 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        if not ctx.resilient_parsing:
++            self._check_conflicts(ctx)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -1397,6 +1400,41 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _check_conflicts(self, ctx: Context) -> None:
++        """Fail if two options that declare a conflict were both supplied
++        explicitly, from the command line or from an environment variable.
++
++        .. versionadded:: 8.6
++        """
++        explicit = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
++        params = {p.name: p for p in self.get_params(ctx) if p.name is not None}
++
++        for param in params.values():
++            conflicts = getattr(param, "conflicts_with", ())
++
++            if not conflicts or ctx.get_parameter_source(param.name) not in explicit:  # type: ignore[arg-type]
++                continue
++
++            for other_name in conflicts:
++                other = params.get(other_name)
++
++                if other is None:
++                    raise TypeError(
++                        f"Option {param.name!r} declares a conflict with unknown"
++                        f" parameter {other_name!r}."
++                    )
++
++                if ctx.get_parameter_source(other_name) in explicit:
++                    raise UsageError(
++                        _(
++                            "Option {name} cannot be used together with {other}."
++                        ).format(
++                            name=param.get_error_hint(ctx),
++                            other=other.get_error_hint(ctx),
++                        ),
++                        ctx=ctx,
++                    )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2999,6 +3037,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3049,17 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        if isinstance(conflicts_with, str):
++            raise TypeError(
++                "'conflicts_with' must be a sequence of parameter names, not a string."
++            )
++
++        #: Names of other parameters that may not be supplied together with
++        #: this option.
++        #:
++        #: .. versionadded:: 8.6
++        self.conflicts_with: tuple[str, ...] = tuple(conflicts_with or ())
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:

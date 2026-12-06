@@ -1,0 +1,12 @@
+{
+ "tests/test_feature_click_option_help_groups.py::test_empty_help_group_rejected": "passed",
+ "tests/test_feature_click_option_help_groups.py::test_grouped_options_get_their_own_sections": "passed",
+ "tests/test_feature_click_option_help_groups.py::test_groups_on_group_command_before_commands_section": "passed",
+ "tests/test_feature_click_option_help_groups.py::test_help_group_defaults_to_none": "passed",
+ "tests/test_feature_click_option_help_groups.py::test_hidden_options_excluded_and_empty_group_omitted": "passed",
+ "tests/test_feature_click_option_help_groups.py::test_no_default_section_when_everything_grouped": "passed",
+ "tests/test_feature_click_option_help_groups.py::test_options_keep_declaration_order_within_group": "passed",
+ "tests/test_feature_click_option_help_groups.py::test_parsing_unaffected": "passed",
+ "tests/test_feature_click_option_help_groups.py::test_section_order_default_first_then_first_use": "passed",
+ "tests/test_feature_click_option_help_groups.py::test_ungrouped_options_stay_in_options_section": "passed"
+}

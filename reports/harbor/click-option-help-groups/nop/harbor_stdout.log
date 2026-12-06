@@ -1,0 +1,26 @@
+  1/1 Mean: 0.000 ---------------------------------------- 0:00:31 0:00:00
+adhoc • nop
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 31s
+Results written to 
+C:\Users\acer\Desktop\innodata\reports\harbor\click-option-help-groups\nop\2026
+-12-06__21-39-48\result.json
+Inspect results by running `harbor view 
+C:\Users\acer\Desktop\innodata\reports\harbor\click-option-help-groups\nop`
+Share results by running `harbor upload 
+C:\Users\acer\Desktop\innodata\reports\harbor\click-option-help-groups\nop\2026
+-12-06__21-39-48`
+
+

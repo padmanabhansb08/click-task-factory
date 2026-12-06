@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-06__21-36-05",
+    "jobs_dir": "C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-command-aliases\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-command-aliases"
+        }
+    ]
+}

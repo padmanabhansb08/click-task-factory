@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-response-files"
+    },
+    "trial_name": "click-response-files__jewSuk6",
+    "trials_dir": "C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-response-files\\oracle\\2026-12-06__21-43-12",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "ce64aba0-acd8-447d-bf8e-38d17bdfbd1a"
+}

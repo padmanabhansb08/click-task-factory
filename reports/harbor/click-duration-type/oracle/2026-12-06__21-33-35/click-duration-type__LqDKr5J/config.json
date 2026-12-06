@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-duration-type"
+    },
+    "trial_name": "click-duration-type__LqDKr5J",
+    "trials_dir": "C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-duration-type\\oracle\\2026-12-06__21-33-35",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "396bc769-8ec9-47f5-b086-7e177872b9d7"
+}

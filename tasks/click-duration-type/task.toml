@@ -1,0 +1,32 @@
+schema_version = "1.4"
+
+[metadata]
+task_id = "click-duration-type"
+title = "Duration parameter type (1h30m -> timedelta)"
+category = "value-parsing"
+difficulty = "medium"
+tags = ["types", "parsing", "timedelta"]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click.git"
+base_ref = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+task_type = "feature"
+files_touched = ["src/click/types.py", "src/click/__init__.py"]
+fail_to_pass_count = 33
+pass_to_pass_count = 2434
+mutation_score = 1.0
+generator = "claude-opus-5-5 (Claude Code session, cached)"
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

@@ -1,0 +1,48 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 33,
+    "passed": 0
+  },
+  "pass_to_pass": {
+    "total": 2434,
+    "failed": 0
+  },
+  "failed_feature_tests": [
+    "tests/test_feature_click_duration_type.py::test_command_line_conversion",
+    "tests/test_feature_click_duration_type.py::test_command_line_error_message",
+    "tests/test_feature_click_duration_type.py::test_default_string_is_converted",
+    "tests/test_feature_click_duration_type.py::test_envvar_value_is_converted",
+    "tests/test_feature_click_duration_type.py::test_invalid_durations_fail[-5s]",
+    "tests/test_feature_click_duration_type.py::test_invalid_durations_fail[1.h]",
+    "tests/test_feature_click_duration_type.py::test_invalid_durations_fail[10x]",
+    "tests/test_feature_click_duration_type.py::test_invalid_durations_fail[1h1h]",
+    "tests/test_feature_click_duration_type.py::test_invalid_durations_fail[30m1h]",
+    "tests/test_feature_click_duration_type.py::test_invalid_durations_fail[5min]",
+    "tests/test_feature_click_duration_type.py::test_invalid_durations_fail[]",
+    "tests/test_feature_click_duration_type.py::test_invalid_durations_fail[abc]",
+    "tests/test_feature_click_duration_type.py::test_invalid_durations_fail[h1]",
+    "tests/test_feature_click_duration_type.py::test_invalid_durations_fail[s]",
+    "tests/test_feature_click_duration_type.py::test_max_bound",
+    "tests/test_feature_click_duration_type.py::test_metavar_in_help",
+    "tests/test_feature_click_duration_type.py::test_min_bound",
+    "tests/test_feature_click_duration_type.py::test_name_and_info_dict",
+    "tests/test_feature_click_duration_type.py::test_numeric_value_is_seconds",
+    "tests/test_feature_click_duration_type.py::test_timedelta_passes_through",
+    "tests/test_feature_click_duration_type.py::test_valid_durations[  10m  -600.0]",
+    "tests/test_feature_click_duration_type.py::test_valid_durations[0s-0.0]",
+    "tests/test_feature_click_duration_type.py::test_valid_durations[1.5h-5400.0]",
+    "tests/test_feature_click_duration_type.py::test_valid_durations[15m-900.0]",
+    "tests/test_feature_click_duration_type.py::test_valid_durations[1d-86400.0]",
+    "tests/test_feature_click_duration_type.py::test_valid_durations[1h 30m 15s-5415.0]",
+    "tests/test_feature_click_duration_type.py::test_valid_durations[1h30m-5400.0]",
+    "tests/test_feature_click_duration_type.py::test_valid_durations[1w-604800.0]",
+    "tests/test_feature_click_duration_type.py::test_valid_durations[250ms-0.25]",
+    "tests/test_feature_click_duration_type.py::test_valid_durations[2D3H-183600.0]",
+    "tests/test_feature_click_duration_type.py::test_valid_durations[2h-7200.0]",
+    "tests/test_feature_click_duration_type.py::test_valid_durations[45-45.0]",
+    "tests/test_feature_click_duration_type.py::test_valid_durations[90s-90.0]"
+  ],
+  "failed_regression_tests": [],
+  "test_restore_ok": true
+}

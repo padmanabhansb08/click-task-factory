@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-option-help-groups"
+    },
+    "trial_name": "click-option-help-groups__PWNiRTU",
+    "trials_dir": "C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-option-help-groups\\nop\\2026-12-06__21-39-48",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "1548157d-4c1d-4c33-ab5e-990728c65765"
+}

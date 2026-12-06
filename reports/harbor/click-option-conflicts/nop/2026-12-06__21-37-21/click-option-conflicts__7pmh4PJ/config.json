@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-option-conflicts"
+    },
+    "trial_name": "click-option-conflicts__7pmh4PJ",
+    "trials_dir": "C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-option-conflicts\\nop\\2026-12-06__21-37-21",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a13a9ab2-167c-4621-b4f9-0c571539cea2"
+}

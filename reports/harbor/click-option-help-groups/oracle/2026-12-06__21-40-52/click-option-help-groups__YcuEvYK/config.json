@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-option-help-groups"
+    },
+    "trial_name": "click-option-help-groups__YcuEvYK",
+    "trials_dir": "C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-option-help-groups\\oracle\\2026-12-06__21-40-52",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "9f7d0cd1-a46d-4a39-97f0-c744b24b4bb9"
+}

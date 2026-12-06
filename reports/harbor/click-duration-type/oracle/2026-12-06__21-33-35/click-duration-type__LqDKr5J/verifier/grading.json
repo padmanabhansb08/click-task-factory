@@ -1,0 +1,14 @@
+{
+  "reward": 1.0,
+  "fail_to_pass": {
+    "total": 33,
+    "passed": 33
+  },
+  "pass_to_pass": {
+    "total": 2434,
+    "failed": 0
+  },
+  "failed_feature_tests": [],
+  "failed_regression_tests": [],
+  "test_restore_ok": true
+}

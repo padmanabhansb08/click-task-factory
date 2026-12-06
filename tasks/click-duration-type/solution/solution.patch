@@ -1,0 +1,154 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..c0c80cd 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -907,6 +909,123 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+         return "UUID"
+ 
+ 
++_DURATION_UNITS: dict[str, float] = {
++    "w": 7 * 24 * 3600.0,
++    "d": 24 * 3600.0,
++    "h": 3600.0,
++    "m": 60.0,
++    "s": 1.0,
++    "ms": 0.001,
++}
++_DURATION_ORDER = ["w", "d", "h", "m", "s", "ms"]
++_DURATION_PART = re.compile(r"\s*(\d+(?:\.\d+)?)\s*(ms|w|d|h|m|s)\s*", re.IGNORECASE)
++_DURATION_NUMBER = re.compile(r"\d+(?:\.\d+)?")
++
++
++class Duration(ParamType[timedelta]):
++    """Convert a human-readable duration such as ``1h30m`` or ``90s`` into
++    a :class:`datetime.timedelta`.
++
++    Supported units are ``w`` (weeks), ``d`` (days), ``h`` (hours), ``m``
++    (minutes), ``s`` (seconds) and ``ms`` (milliseconds), case-insensitive.
++    Components may be separated by whitespace, each unit may appear at most
++    once, and units must be written from largest to smallest. A bare number
++    is interpreted as seconds.
++
++    :param min: The smallest accepted duration, inclusive.
++    :param max: The largest accepted duration, inclusive.
++
++    .. versionadded:: 8.6
++    """
++
++    name = "duration"
++
++    def __init__(
++        self, min: timedelta | None = None, max: timedelta | None = None
++    ) -> None:
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> dict[str, t.Any]:
++        info_dict = super().to_info_dict()
++        info_dict.update(min=self.min, max=self.max)
++        return info_dict
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        return "DURATION"
++
++    def _parse(self, value: str) -> timedelta | None:
++        text = value.strip()
++
++        if not text:
++            return None
++
++        if _DURATION_NUMBER.fullmatch(text):
++            return timedelta(seconds=float(text))
++
++        total = 0.0
++        pos = 0
++        last_index = -1
++
++        while pos < len(text):
++            match = _DURATION_PART.match(text, pos)
++
++            if match is None or match.end() == pos:
++                return None
++
++            unit = match.group(2).lower()
++            index = _DURATION_ORDER.index(unit)
++
++            if index <= last_index:
++                return None
++
++            last_index = index
++            total += float(match.group(1)) * _DURATION_UNITS[unit]
++            pos = match.end()
++
++        return timedelta(seconds=total)
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            result: timedelta | None = value
++        elif isinstance(value, (int, float)) and not isinstance(value, bool):
++            result = timedelta(seconds=value) if value >= 0 else None
++        else:
++            result = self._parse(str(value))
++
++        if result is None:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        if self.min is not None and result < self.min:
++            self.fail(
++                _("{value!r} is shorter than the minimum of {min}.").format(
++                    value=value, min=self.min
++                ),
++                param,
++                ctx,
++            )
++
++        if self.max is not None and result > self.max:
++            self.fail(
++                _("{value!r} is longer than the maximum of {max}.").format(
++                    value=value, max=self.max
++                ),
++                param,
++                ctx,
++            )
++
++        return result
++
++    def __repr__(self) -> str:
++        return "Duration"
++
++
+ class FileInfoDict(ParamTypeInfoDict):
+     mode: str
+     encoding: str | None

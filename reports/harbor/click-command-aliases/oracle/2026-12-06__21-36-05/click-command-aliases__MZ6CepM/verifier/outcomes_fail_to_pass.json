@@ -1,0 +1,18 @@
+{
+ "tests/test_feature_click_command_aliases.py::test_alias_conflicting_with_existing_command_rejected": "passed",
+ "tests/test_feature_click_command_aliases.py::test_alias_on_nested_group": "passed",
+ "tests/test_feature_click_command_aliases.py::test_alias_used_by_two_commands_rejected": "passed",
+ "tests/test_feature_click_command_aliases.py::test_alias_works_in_chain_mode": "passed",
+ "tests/test_feature_click_command_aliases.py::test_aliases_are_stored_as_tuple": "passed",
+ "tests/test_feature_click_command_aliases.py::test_aliases_default_to_empty_tuple": "passed",
+ "tests/test_feature_click_command_aliases.py::test_command_name_conflicting_with_existing_alias_rejected": "passed",
+ "tests/test_feature_click_command_aliases.py::test_command_reachable_by_name_and_alias[del]": "passed",
+ "tests/test_feature_click_command_aliases.py::test_command_reachable_by_name_and_alias[remove]": "passed",
+ "tests/test_feature_click_command_aliases.py::test_command_reachable_by_name_and_alias[rm]": "passed",
+ "tests/test_feature_click_command_aliases.py::test_get_command_resolves_alias": "passed",
+ "tests/test_feature_click_command_aliases.py::test_help_lists_aliases_next_to_name": "passed",
+ "tests/test_feature_click_command_aliases.py::test_list_commands_only_canonical_names": "passed",
+ "tests/test_feature_click_command_aliases.py::test_reregistering_same_command_is_allowed": "passed",
+ "tests/test_feature_click_command_aliases.py::test_string_aliases_rejected": "passed",
+ "tests/test_feature_click_command_aliases.py::test_unknown_command_still_errors": "passed"
+}

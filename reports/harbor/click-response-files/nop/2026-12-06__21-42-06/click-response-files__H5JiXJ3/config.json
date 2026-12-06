@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\acer\\Desktop\\innodata\\tasks\\click-response-files"
+    },
+    "trial_name": "click-response-files__H5JiXJ3",
+    "trials_dir": "C:\\Users\\acer\\Desktop\\innodata\\reports\\harbor\\click-response-files\\nop\\2026-12-06__21-42-06",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "7821f6d2-052f-4f11-ab33-7f75c4efa70a"
+}

@@ -1,0 +1,2 @@
+{"ok": true, "counts": {"feature_tests": 33, "fail_to_pass": 33, "pass_to_pass": 2434, "base_suite_passed": 2434}, "mutation_score": 1.0, "failed_checks": []}
+

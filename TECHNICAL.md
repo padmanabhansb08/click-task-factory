@@ -107,9 +107,29 @@ docstrings and comments are skipped (found with the tokenizer). A mutant is
 Mutation testing found a real gap during development. In
 `click-response-files`, changing `continue` to `break` survived because no
 test passed more than one argument after `--`. The test was strengthened and
-the mutant is now killed. The remaining survivors are listed in each
-`verdict.json`. Inspection shows most are equivalent mutants (for example, a
-guard whose other branch is unreachable).
+the mutant is now killed. In the final run every sampled mutant was killed
+(see the table below); per-mutant detail is in each `verdict.json`.
+
+The first run also showed the mutator's own weakness: it was changing words
+inside docstrings and error-message strings (for example "is" to "is not"),
+which produced meaningless survivors. It now uses Python's tokenizer to skip
+strings and comments, so mutants only change executable code. The sample is
+12 mutants per task (6 for `click-option-help-groups`, which adds fewer
+mutable lines).
+
+### Final results (pallets/click 8.5.1, run in Docker, Harbor 0.25.0)
+
+| Task | F2P | P2P | Mutants killed | Harbor nop | Harbor oracle |
+|---|---|---|---|---|---|
+| `click-command-aliases` | 15 | 2435 | 12/12 | 0.0 | 1.0 |
+| `click-duration-type` | 33 | 2434 | 12/12 | 0.0 | 1.0 |
+| `click-option-conflicts` | 13 | 2435 | 12/12 | 0.0 | 1.0 |
+| `click-option-help-groups` | 10 | 2434 | 6/6 | 0.0 | 1.0 |
+| `click-response-files` | 16 | 2435 | 12/12 | 0.0 | 1.0 |
+
+The nop rewards are 0.0 because no feature test passes (0 of N) while no
+regression test fails. They are not crashes. Each run's `grading.json` is under
+`reports/harbor/<task>/<agent>/`.
 
 ### Manual fixes (documented)
 
@@ -142,8 +162,10 @@ guard whose other branch is unreachable).
 
 ## 8. Limitations
 
-- Survivor analysis is manual. Equivalent mutants are not detected
-  automatically.
+- Mutation testing samples 6 to 12 mutants per task, not every possible one,
+  and equivalent mutants are not detected automatically.
+- The validation checks run in Linux containers. The pipeline itself was run
+  on Windows 11 with Docker Desktop.
 - The `anthropic` generator mode has not been run end-to-end here because no
   API key was available. It goes through exactly the same validation gate, so
   any candidate it produces is still checked before packaging.

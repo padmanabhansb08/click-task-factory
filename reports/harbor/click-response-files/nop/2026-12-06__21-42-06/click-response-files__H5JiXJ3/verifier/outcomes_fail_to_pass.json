@@ -1,0 +1,19 @@
+{
+ "tests/test_feature_click_response_files.py::test_basic_expansion": "failed",
+ "tests/test_feature_click_response_files.py::test_context_default_is_none": "failed",
+ "tests/test_feature_click_response_files.py::test_custom_prefix": "failed",
+ "tests/test_feature_click_response_files.py::test_disabled_by_default": "passed",
+ "tests/test_feature_click_response_files.py::test_double_prefix_is_literal": "failed",
+ "tests/test_feature_click_response_files.py::test_expansion_keeps_position": "failed",
+ "tests/test_feature_click_response_files.py::test_lone_prefix_is_literal": "failed",
+ "tests/test_feature_click_response_files.py::test_missing_file_is_usage_error": "failed",
+ "tests/test_feature_click_response_files.py::test_nested_response_files": "failed",
+ "tests/test_feature_click_response_files.py::test_no_expansion_after_double_dash": "failed",
+ "tests/test_feature_click_response_files.py::test_prefix_must_be_single_character": "failed",
+ "tests/test_feature_click_response_files.py::test_quotes_and_comments": "failed",
+ "tests/test_feature_click_response_files.py::test_relative_paths_resolve_from_cwd": "failed",
+ "tests/test_feature_click_response_files.py::test_same_file_twice_is_not_a_cycle": "failed",
+ "tests/test_feature_click_response_files.py::test_self_inclusion_is_an_error": "failed",
+ "tests/test_feature_click_response_files.py::test_subcommand_arguments_expanded_once": "failed",
+ "tests/test_feature_click_response_files.py::test_subcontext_inherits_prefix": "failed"
+}

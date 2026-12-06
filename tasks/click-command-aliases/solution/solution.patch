@@ -1,0 +1,119 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..6d5f721 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1047,6 +1047,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        aliases: cabc.Sequence[str] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1077,6 +1078,15 @@ class Command:
+         self.hidden = hidden
+         self.deprecated = deprecated
+ 
++        if isinstance(aliases, str):
++            raise TypeError("'aliases' must be a sequence of strings, not a string.")
++
++        #: Alternative names this command can be invoked by when it is
++        #: registered on a :class:`Group`.
++        #:
++        #: .. versionadded:: 8.6
++        self.aliases: tuple[str, ...] = tuple(aliases or ())
++
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+             "name": self.name,
+@@ -1808,8 +1818,41 @@ class Group(Command):
+         if name is None:
+             raise TypeError("Command has no name.")
+         _check_nested_chain(self, name, cmd, register=True)
++
++        for alias in getattr(cmd, "aliases", ()):
++            if alias == name:
++                continue
++
++            if alias in self.commands:
++                raise ValueError(
++                    f"Alias {alias!r} of command {name!r} conflicts with the"
++                    f" registered command {alias!r}."
++                )
++
++            owner = self._find_alias_owner(alias, exclude=name)
++
++            if owner is not None:
++                raise ValueError(
++                    f"Alias {alias!r} of command {name!r} is already an alias"
++                    f" of command {owner!r}."
++                )
++
++        for other_name, other in self.commands.items():
++            if other_name != name and name in getattr(other, "aliases", ()):
++                raise ValueError(
++                    f"Command name {name!r} conflicts with an alias of command"
++                    f" {other_name!r}."
++                )
++
+         self.commands[name] = cmd
+ 
++    def _find_alias_owner(self, alias: str, exclude: str | None = None) -> str | None:
++        for cmd_name, cmd in self.commands.items():
++            if cmd_name != exclude and alias in getattr(cmd, "aliases", ()):
++                return cmd_name
++
++        return None
++
+     @t.overload
+     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...
+ 
+@@ -1959,8 +2002,19 @@ class Group(Command):
+     def get_command(self, ctx: Context, cmd_name: str) -> Command | None:
+         """Given a context and a command name, this returns a :class:`Command`
+         object if it exists or returns ``None``.
++
++        .. versionchanged:: 8.6
++            A command can also be looked up by one of its aliases.
+         """
+-        return self.commands.get(cmd_name)
++        cmd = self.commands.get(cmd_name)
++
++        if cmd is None:
++            owner = self._find_alias_owner(cmd_name)
++
++            if owner is not None:
++                cmd = self.commands[owner]
++
++        return cmd
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+         """Returns a list of subcommand names in the order they should appear."""
+@@ -1988,6 +2042,11 @@ class Group(Command):
+             if cmd.hidden:
+                 continue
+ 
++            aliases = [a for a in getattr(cmd, "aliases", ()) if a != subcommand]
++
++            if aliases:
++                subcommand = f"{subcommand} ({', '.join(aliases)})"
++
+             commands.append((subcommand, cmd))
+ 
+         # allow for 3 times the default spacing
+@@ -2109,6 +2168,15 @@ class Group(Command):
+             if _split_opt(cmd_name)[0]:
+                 self.parse_args(ctx, args)
+             raise NoSuchCommand(cmd_name, possibilities=self.commands, ctx=ctx)
++
++        # An alias resolves to the canonical name the command is registered
++        # under, so ``invoked_subcommand`` and ``info_name`` stay stable.
++        if cmd is not None and cmd_name not in self.commands:
++            owner = self._find_alias_owner(cmd_name)
++
++            if owner is not None:
++                cmd_name = owner
++
+         return cmd_name if cmd else None, cmd, args[1:]
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:

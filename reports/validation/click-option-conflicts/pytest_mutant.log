@@ -1,0 +1,104 @@
+...FFFFF.F.F.F                                                           [100%]
+=================================== FAILURES ===================================
+________________________ test_each_option_alone_is_fine ________________________
+
+    def test_each_option_alone_is_fine():
+        runner = CliRunner()
+>       assert runner.invoke(_make_cli(), ["--json"]).exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Option 'as_json' declares a conflict with unknown parameter 'as_yaml'.")>.exit_code
+E        +    where <Result TypeError("Option 'as_json' declares a conflict with unknown parameter 'as_yaml'.")> = invoke(<Command cli>, ['--json'])
+E        +      where invoke = <click.testing.CliRunner object at 0x71408c738e00>.invoke
+E        +      and   <Command cli> = _make_cli()
+
+tests/test_feature_click_option_conflicts.py:38: AssertionError
+_______________________ test_both_on_command_line_fails ________________________
+
+    def test_both_on_command_line_fails():
+        result = CliRunner().invoke(_make_cli(), ["--json", "--yaml"])
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("Option 'as_json' declares a conflict with unknown parameter 'as_yaml'.")>.exit_code
+
+tests/test_feature_click_option_conflicts.py:45: AssertionError
+________________ test_conflict_is_detected_regardless_of_order _________________
+
+    def test_conflict_is_detected_regardless_of_order():
+        result = CliRunner().invoke(_make_cli(), ["--yaml", "--json"])
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("Option 'as_json' declares a conflict with unknown parameter 'as_yaml'.")>.exit_code
+
+tests/test_feature_click_option_conflicts.py:52: AssertionError
+______________ test_conflict_declared_on_one_side_only_is_enough _______________
+
+    def test_conflict_declared_on_one_side_only_is_enough():
+        # Only --output declares the conflict; --stdout does not.
+        result = CliRunner().invoke(_make_cli(), ["--stdout", "--output", "f.txt"])
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("Option 'output' declares a conflict with unknown parameter 'stdout'.")>.exit_code
+
+tests/test_feature_click_option_conflicts.py:59: AssertionError
+__________________ test_environment_value_counts_as_supplied ___________________
+
+    def test_environment_value_counts_as_supplied():
+        result = CliRunner().invoke(
+            _make_cli(), ["--stdout"], env={"APP_OUTPUT": "from-env.txt"}
+        )
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("Option 'output' declares a conflict with unknown parameter 'stdout'.")>.exit_code
+
+tests/test_feature_click_option_conflicts.py:67: AssertionError
+______________ test_explicit_value_equal_to_default_still_counts _______________
+
+    def test_explicit_value_equal_to_default_still_counts():
+        result = CliRunner().invoke(_make_cli(), ["--level", "info", "--quiet"])
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("Option 'level' declares a conflict with unknown parameter 'quiet'.")>.exit_code
+
+tests/test_feature_click_option_conflicts.py:79: AssertionError
+_____________ test_unknown_conflict_target_is_a_programming_error ______________
+
+    def test_unknown_conflict_target_is_a_programming_error():
+        @click.command()
+        @click.option("--a", conflicts_with=["missing"])
+        def cli(a):
+            pass
+    
+        result = CliRunner().invoke(cli, ["--a", "1"])
+>       assert isinstance(result.exception, TypeError)
+E       assert False
+E        +  where False = isinstance(None, TypeError)
+E        +    where None = <Result okay>.exception
+
+tests/test_feature_click_option_conflicts.py:97: AssertionError
+_________________________ test_conflict_with_argument __________________________
+
+    def test_conflict_with_argument():
+        @click.command()
+        @click.option("--all", "all_", is_flag=True, conflicts_with=["names"])
+        @click.argument("names", nargs=-1)
+        def cli(all_, names):
+            click.echo("ok")
+    
+        runner = CliRunner()
+>       assert runner.invoke(cli, ["--all"]).exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Option 'all_' declares a conflict with unknown parameter 'names'.")>.exit_code
+E        +    where <Result TypeError("Option 'all_' declares a conflict with unknown parameter 'names'.")> = invoke(<Command cli>, ['--all'])
+E        +      where invoke = <click.testing.CliRunner object at 0x71408c74a840>.invoke
+
+tests/test_feature_click_option_conflicts.py:115: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_click_option_conflicts.py::test_each_option_alone_is_fine
+FAILED tests/test_feature_click_option_conflicts.py::test_both_on_command_line_fails
+FAILED tests/test_feature_click_option_conflicts.py::test_conflict_is_detected_regardless_of_order
+FAILED tests/test_feature_click_option_conflicts.py::test_conflict_declared_on_one_side_only_is_enough
+FAILED tests/test_feature_click_option_conflicts.py::test_environment_value_counts_as_supplied
+FAILED tests/test_feature_click_option_conflicts.py::test_explicit_value_equal_to_default_still_counts
+FAILED tests/test_feature_click_option_conflicts.py::test_unknown_conflict_target_is_a_programming_error
+FAILED tests/test_feature_click_option_conflicts.py::test_conflict_with_argument
+8 failed, 6 passed in 0.39s

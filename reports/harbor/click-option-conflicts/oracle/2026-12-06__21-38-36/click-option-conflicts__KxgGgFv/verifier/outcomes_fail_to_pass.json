@@ -1,0 +1,16 @@
+{
+ "tests/test_feature_click_option_conflicts.py::test_both_on_command_line_fails": "passed",
+ "tests/test_feature_click_option_conflicts.py::test_conflict_declared_on_one_side_only_is_enough": "passed",
+ "tests/test_feature_click_option_conflicts.py::test_conflict_is_detected_regardless_of_order": "passed",
+ "tests/test_feature_click_option_conflicts.py::test_conflict_with_argument": "passed",
+ "tests/test_feature_click_option_conflicts.py::test_conflicts_default_empty": "passed",
+ "tests/test_feature_click_option_conflicts.py::test_conflicts_stored_as_tuple": "passed",
+ "tests/test_feature_click_option_conflicts.py::test_default_map_does_not_count": "passed",
+ "tests/test_feature_click_option_conflicts.py::test_default_value_does_not_count": "passed",
+ "tests/test_feature_click_option_conflicts.py::test_each_option_alone_is_fine": "passed",
+ "tests/test_feature_click_option_conflicts.py::test_environment_value_counts_as_supplied": "passed",
+ "tests/test_feature_click_option_conflicts.py::test_explicit_value_equal_to_default_still_counts": "passed",
+ "tests/test_feature_click_option_conflicts.py::test_resilient_parsing_skips_check": "passed",
+ "tests/test_feature_click_option_conflicts.py::test_string_conflicts_rejected": "passed",
+ "tests/test_feature_click_option_conflicts.py::test_unknown_conflict_target_is_a_programming_error": "passed"
+}
